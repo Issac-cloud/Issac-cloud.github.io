@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Si Chengyou - Embedded Systems &amp; Computer Vision</title>
+  <meta name="description" content="Portfolio of Si Chengyou: IoT engineering student working on embedded vision, micro:bit, K210, ESP32 and quantitative Python.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">SI CHENGYOU</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#work">What I work on</a>
+        <a href="#projects">Projects</a>
+        <a href="#ethics">Privacy &amp; ethics</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Embedded systems · computer vision · IoT</p>
+        <h1>Si Chengyou</h1>
+        <p class="role">IoT engineering student building edge-AI systems that are useful, testable and honest about their limits.</p>
+        <p class="lead">
+          I work at the boundary between small embedded devices and computer vision: micro:bit and K210 for a
+          two-face recognition robot, ESP32 for sensing and control, and Python for quantitative experiments.
+          I am looking for a graduate role in embedded software or computer vision, with a particular interest
+          in automotive perception, driver monitoring and safety-critical systems.
+        </p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="cv.html">View CV</a>
+          <a class="btn btn-ghost" href="https://github.com/Issac-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="mailto:859622520@qq.com">Email</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="about">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2>About</h2>
+        <p class="sub">
+          I am studying for a BSc (Hons) in Internet of Things Engineering on the joint NUIST / SETU
+          programme. My projects are built to be demonstrated, not just described: each one has a working
+          prototype, a test record, a README and a clear statement of what it cannot do yet.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <h3>How I learn</h3>
+            <p>
+              By building the smallest working version, measuring it, and then improving one constraint at a
+              time. The micro:bit robot project started with a single LED number and ended with a two-face
+              recognition pipeline, a UART protocol and a SHA-256 digest.
+            </p>
+          </article>
+          <article class="card">
+            <h3>How I work</h3>
+            <p>
+              I like clear interfaces, small commits and explicit failure states. I have used Agile/Scrum
+              with role branches on GitHub, and I document the gaps as carefully as the features.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Where I am going</h3>
+            <p>
+              Towards embedded vision and automotive safety: camera-based perception, C/C++, real-time
+              systems, functional safety and privacy-by-design. I am currently building my C++ and embedded
+              Linux skills.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2>What I work on</h2>
+        <p class="sub">Three threads that meet in the robot project: the device, the model and the evidence.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Embedded vision</h3>
+            <p>Camera pipelines on constrained hardware: face detection, landmark alignment, feature extraction and comparison, with explicit unknown states.</p>
+            <div class="tags"><span class="tag">K210</span><span class="tag">micro:bit</span><span class="tag">UART</span></div>
+          </article>
+          <article class="card">
+            <h3>Embedded C &amp; IoT</h3>
+            <p>ESP-IDF/FreeRTOS, ADC sampling and calibration, relay control, sensor integration and task-based firmware.</p>
+            <div class="tags"><span class="tag">ESP32-S3</span><span class="tag">FreeRTOS</span><span class="tag">C</span></div>
+          </article>
+          <article class="card">
+            <h3>Quantitative Python</h3>
+            <p>Benchmarking and statistical analysis: a differential-evolution study with 40,180 recorded runs, a common harness and a reproducible report pipeline.</p>
+            <div class="tags"><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">Statistics</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="projects">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2>Selected projects</h2>
+        <p class="sub">Each project card links to the code or a short case study.</p>
+        <div class="grid">
+          <article class="card project-card">
+            <div>
+              <h3>ProjectRobot2: face recognition on a micro:bit robot</h3>
+              <p>
+                A two-face enrolment and recognition pipeline on a K210 vision module, with Face ID 1/2
+                shown as digit 1/2 on a micro:bit, an explicit <strong>?</strong> for an unknown face and a
+                SHA-256 digest on K1.
+              </p>
+              <div class="tags"><span class="tag">Edge AI</span><span class="tag">UART</span><span class="tag">SHA-256</span><span class="tag">Privacy</span></div>
+            </div>
+            <p style="margin-top:18px">
+              <a class="link" href="projects/project-robot2.html">Read the case study &rarr;</a>
+              &nbsp;·&nbsp;
+              <a class="link" href="https://b23.tv/5oaONZh" target="_blank" rel="noopener">Watch the demo &rarr;</a>
+            </p>
+          </article>
+
+          <article class="card project-card">
+            <div>
+              <h3>ProjectRobot1: micro:bit robot control</h3>
+              <p>
+                Movement, turning, speed levels and path sequences, developed with a Scrum process and
+                three role branches on GitHub.
+              </p>
+              <div class="tags"><span class="tag">micro:bit</span><span class="tag">Agile</span><span class="tag">Git</span></div>
+            </div>
+            <p style="margin-top:18px"><a class="link" href="https://github.com/Issac-cloud/ProjectRobot1_2026" target="_blank" rel="noopener">View repository &rarr;</a></p>
+          </article>
+
+          <article class="card project-card">
+            <div>
+              <h3>Differential evolution benchmark study</h3>
+              <p>
+                Reproduced three state-of-the-art DE variants, built a 43-entry algorithm registry and ran
+                40,180 experiments on CEC2014/CEC2017 with Friedman and Wilcoxon analysis.
+              </p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">CEC benchmarks</span><span class="tag">Statistics</span></div>
+            </div>
+            <p style="margin-top:18px"><a class="link" href="https://github.com/Issac-cloud" target="_blank" rel="noopener">Code and notes on GitHub &rarr;</a></p>
+          </article>
+
+          <article class="card project-card">
+            <div>
+              <h3>ESP32-S3 soil-moisture controller</h3>
+              <p>
+                An ESP-IDF/FreeRTOS project: ADC sampling with calibration, a relay-driven pump and a
+                threshold policy, with logging for debugging.
+              </p>
+              <div class="tags"><span class="tag">C</span><span class="tag">ESP-IDF</span><span class="tag">FreeRTOS</span></div>
+            </div>
+            <p style="margin-top:18px"><a class="link" href="mailto:859622520@qq.com?subject=ESP32%20project%20details">Ask for details &rarr;</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ethics">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2>Privacy &amp; ethics</h2>
+        <p class="sub">A camera that recognises people needs more than a working model.</p>
+        <div class="note">
+          <p style="margin-top:0">
+            The face-recognition robot is an educational demonstrator, not a security product. It keeps
+            camera frames and face templates in RAM, stores no face images, limits enrolment to two people
+            and shows an unknown face as <strong>?</strong>. The SHA-256 digest is a fingerprint, not
+            anonymisation; it has no liveness detection and no encryption. I document those limits in the
+            project report because the responsible question is not only "can it recognise?" but "should it,
+            and under what conditions?".
+          </p>
+          <p style="margin-bottom:0">
+            If I develop this further I would add a consent flow, liveness detection, an operator
+            authentication step and a privacy impact assessment before any real deployment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="contact">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2>Contact</h2>
+        <p class="sub">
+          Open to graduate roles and internships in embedded software, computer vision and IoT.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <h3>Email</h3>
+            <p><a href="mailto:859622520@qq.com">859622520@qq.com</a></p>
+          </article>
+          <article class="card">
+            <h3>GitHub</h3>
+            <p><a href="https://github.com/Issac-cloud" target="_blank" rel="noopener">github.com/Issac-cloud</a></p>
+          </article>
+          <article class="card">
+            <h3>Location</h3>
+            <p>Nanjing, China / Waterford, Ireland</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p style="margin:0 0 6px">Si Chengyou - embedded systems and computer vision.</p>
+      <p style="margin:0">Built as a static portfolio. CV: <a href="cv.html">cv.html</a> · PDF: <a href="assets/Si_Chengyou_CV.pdf">Si_Chengyou_CV.pdf</a></p>
+    </div>
+  </footer>
+</body>
+</html>

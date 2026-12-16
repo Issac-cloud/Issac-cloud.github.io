@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProjectRobot2 - Face Recognition Case Study | Si Chengyou</title>
+  <meta name="description" content="Case study of ProjectRobot2: a micro:bit and K210 framework for two-face recognition, UART feedback and on-demand SHA-256 hashing.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">SI CHENGYOU</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html">Portfolio</a>
+        <a href="../cv.html">CV</a>
+        <a href="project-robot2.html">ProjectRobot2</a>
+        <a href="https://github.com/Issac-cloud" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-header">
+      <div class="wrap">
+        <a class="crumb" href="../index.html">&larr; Back to portfolio</a>
+        <p class="eyebrow">Case study · 2026</p>
+        <h1>ProjectRobot2: face recognition on a micro:bit robot</h1>
+        <p>
+          A two-face recognition pipeline on a K210 vision module, a micro:bit LED feedback channel and an
+          on-demand SHA-256 digest - built as an educational edge-AI demonstrator with explicit limits.
+        </p>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="wrap">
+        <h2>The problem</h2>
+        <p>
+          A camera that recognises faces is usually presented as a black box. I wanted a small, low-cost
+          system where every step - detection, alignment, comparison, the unknown state and the hashing -
+          is visible on a bench, and where the privacy questions are part of the design rather than an
+          afterthought.
+        </p>
+
+        <h2>What I built</h2>
+        <ul>
+          <li><strong>Task 1 - LED display:</strong> the micro:bit starts at 1; button A cycles 1 &rarr; 2 &rarr; 3 &rarr; 1.</li>
+          <li><strong>Task 2 - face recognition:</strong> the K210 detects one face, extracts five landmarks, aligns a 64&times;64 face and compares it with up to two enrolled templates. Face ID 1/2 becomes digit 1/2 on the micro:bit; an unmatched face becomes <strong>?</strong>.</li>
+          <li><strong>Task 3 - SHA-256:</strong> K1 on a matched face hashes the feature vector, shows the first 16 hex characters on the LCD and prints the full 64-character digest on the serial console.</li>
+          <li><strong>Evidence:</strong> a 12-check host-side UART parser test suite (all passing), a PC SHA-256 determinism check and a five-minute demonstration video.</li>
+        </ul>
+
+        <figure class="figure">
+          <img src="../assets/fig_architecture.png" alt="System architecture: a micro:bit connected by UART to a K210 camera module, with a Tiny:bit Pro base and an optional PC serial console.">
+          <figcaption>Figure 1: the micro:bit handles the LED, button and UART parser; the K210 handles the camera and the neural-network models.</figcaption>
+        </figure>
+
+        <h2>How it works</h2>
+        <p>
+          The K210 loads three models from the microSD card: a face detector, a five-point landmark model and
+          a feature-extraction model. Only a frame with exactly one detected face is processed. The face is
+          aligned to 64&times;64, converted to a feature vector and compared with the enrolled templates; the
+          maximum score is compared with the threshold. The result crosses to the micro:bit as a short UART
+          frame, and the two-second display timeout makes the feedback predictable.
+        </p>
+
+        <figure class="figure">
+          <img src="../assets/fig_face_pipeline.png" alt="Face recognition pipeline: camera, face detector, landmarks, alignment, feature extraction, comparison and UART feedback.">
+          <figcaption>Figure 2: the recognition and hashing pipeline. The SHA-256 branch is available only after two enrolments and a matched face.</figcaption>
+        </figure>
+
+        <h2>Results and evidence</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><strong>2</strong><span>faces enrolled side by side</span></div>
+          <div class="kpi"><strong>12 / 12</strong><span>UART parser checks passing</span></div>
+          <div class="kpi"><strong>64</strong><span>hex characters in the full digest</span></div>
+          <div class="kpi"><strong>0</strong><span>face images written to the SD card</span></div>
+        </div>
+        <p>
+          The tests covered the LED cycle, two distinct enrolments, duplicate enrolment, Face ID 1/2, an
+          unknown face, no face, two faces in frame, restart, and the K1 hash/unknown/pre-enrolment cases.
+          The host-side parser test imports the real micro:bit program with a small stub and checks ten
+          packets plus the identity of the shared Task 2/Task 3 firmware.
+        </p>
+
+        <figure class="figure">
+          <img src="../assets/fig_led_states.png" alt="Three micro:bit LED matrix states showing the digits 1, 2 and 3, with a loop back to 1.">
+          <figcaption>Figure 3: the LED feedback channel, rendered from the micro:bit 5&times;5 font.</figcaption>
+        </figure>
+
+        <h2>Limits and responsibility</h2>
+        <div class="note">
+          <p style="margin-top:0">
+            This is an educational demonstrator, not a security product. It has no liveness detection, no
+            encryption and no operator authentication; the digest is a deterministic fingerprint, not
+            anonymisation. Camera frames and templates stay in RAM and are cleared on restart, but the
+            serial console can be logged by a PC.
+          </p>
+          <p style="margin-bottom:0">
+            Before any real deployment I would add a consent flow, liveness detection, an operator
+            authentication step, a privacy impact assessment and a retention rule for logs. The repository
+            keeps the third-party models on the SD card and attributes the tutorial and Yahboom sources.
+          </p>
+        </div>
+
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://b23.tv/5oaONZh" target="_blank" rel="noopener">Watch the 5-minute demonstration on Bilibili</a></li>
+          <li><a href="https://github.com/Issac-cloud/ProjectRobot2_2026" target="_blank" rel="noopener">Source code and Agile artefacts on GitHub</a></li>
+          <li><a href="../cv.html">Online CV</a></li>
+          <li><a href="mailto:859622520@qq.com">Email me about the project</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p style="margin:0">Si Chengyou · <a href="../index.html">Portfolio</a> · <a href="../cv.html">CV</a> · <a href="https://github.com/Issac-cloud">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>

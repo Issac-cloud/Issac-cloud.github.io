@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV - Si Chengyou</title>
+  <meta name="description" content="Online CV of Si Chengyou, IoT engineering student interested in embedded systems and computer vision.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">SI CHENGYOU</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Portfolio</a>
+        <a href="cv.html">CV</a>
+        <a href="projects/project-robot2.html">ProjectRobot2</a>
+        <a href="https://github.com/Issac-cloud" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cv-page">
+      <div class="cv-toolbar">
+        <a class="crumb" style="color:var(--navy);margin:0" href="index.html">&larr; Back to portfolio</a>
+        <div class="buttons">
+          <a class="btn btn-primary" style="background:var(--navy);color:#fff" href="assets/Si_Chengyou_CV.pdf">Download PDF</a>
+          <button class="btn btn-ghost" style="border-color:var(--line);color:var(--navy)" onclick="window.print()">Print</button>
+        </div>
+      </div>
+
+      <h1 class="cv-name">SI CHENGYOU</h1>
+      <p class="cv-role">Embedded Systems and Computer Vision | IoT Engineering Student</p>
+      <p class="cv-contact">Nanjing, China / Waterford, Ireland &nbsp;|&nbsp; 859622520@qq.com &nbsp;|&nbsp;
+        <a href="https://github.com/Issac-cloud">github.com/Issac-cloud</a> &nbsp;|&nbsp;
+        <a href="index.html">issac-cloud.github.io</a>
+      </p>
+      <hr class="cv-rule">
+
+      <section class="cv-section">
+        <h2>Profile</h2>
+        <p>
+          IoT engineering student with hands-on experience in embedded vision, micro:bit and ESP32
+          development, and quantitative Python research. Built a two-face recognition system on a K210
+          vision module and a micro:bit, with a UART protocol, an explicit unknown state and an on-demand
+          SHA-256 digest. Looking for a graduate role in embedded software or computer vision, with a
+          particular interest in automotive perception, driver monitoring and safety-critical systems.
+        </p>
+      </section>
+
+      <section class="cv-section">
+        <h2>Education</h2>
+        <div class="cv-entry">
+          <div class="row"><strong>BSc (Hons) in Internet of Things Engineering</strong><span class="meta">2024 - 2028 (expected)</span></div>
+          <p class="meta" style="margin:2px 0 0">NUIST / SETU (joint programme). Nanjing University of Information Science and Technology and South East Technological University.</p>
+          <ul>
+            <li>Relevant modules: Embedded Systems, Internet of Things, Programming (Python), Databases, Algorithms, Data Communications.</li>
+            <li>Selected project work: micro:bit robot control (Agile/Git), K210 face recognition, differential-evolution research, ESP32 embedded C.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Technical Skills</h2>
+        <ul class="cv-skills">
+          <li><b>Languages:</b> Python, MicroPython, C (ESP-IDF/FreeRTOS), SQL; currently learning C++ and embedded Linux.</li>
+          <li><b>Embedded/IoT:</b> micro:bit V2, K210/KPU, ESP32-S3, UART, ADC, GPIO, relay control, sensor integration.</li>
+          <li><b>Vision/AI:</b> face detection, landmark alignment, feature extraction and comparison, SHA-256, model limitations and evaluation.</li>
+          <li><b>Data/tools:</b> NumPy, SciPy, Pandas, Matplotlib, Git/GitHub, Linux CLI, MongoDB/NoSQL, LabVIEW, Excel.</li>
+          <li><b>Professional:</b> Agile/Scrum, technical documentation, test design, English (professional working proficiency), Mandarin (native).</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2>Selected Projects</h2>
+
+        <div class="cv-entry">
+          <div class="row"><strong>ProjectRobot2 - Face Recognition with a micro:bit Robot</strong><span class="meta">Undergraduate project · 2026</span></div>
+          <ul>
+            <li>Built a two-face enrolment and recognition pipeline on a K210 vision module; mapped Face ID 1/2 to digit 1/2 on a micro:bit and showed an explicit ? for an unknown face.</li>
+            <li>Designed and tested a 115200-baud UART frame protocol; added a host-side parser test suite (12 checks, all passing) and a SHA-256 digest on a K1 press (first 16 hex on LCD, full 64 on serial).</li>
+            <li>Kept camera frames and templates in RAM; documented privacy limits (no liveness, no encryption, digest is not anonymisation) and the path to a responsible deployment.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="row"><strong>ProjectRobot1 - micro:bit Robot Control</strong><span class="meta">Undergraduate project · 2026</span></div>
+          <ul>
+            <li>Programmed forward/backward motion, turning, speed levels and path sequences; used three role branches and merges on GitHub under a Scrum process.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="row"><strong>Differential Evolution Research</strong><span class="meta">Independent benchmark study · 2026</span></div>
+          <ul>
+            <li>Reproduced three state-of-the-art differential-evolution variants and built a common L-SHADE harness with a 43-entry algorithm registry and screening/ablation batches.</li>
+            <li>Ran 40,180 recorded runs on CEC2014/CEC2017 with statistical analysis (Friedman, Wilcoxon, rank correlations); produced a reproducible report and figure pipeline in Python.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="row"><strong>ESP32-S3 Soil-Moisture Controller</strong><span class="meta">Embedded C project (ESP-IDF/FreeRTOS) · 2026</span></div>
+          <ul>
+            <li>Implemented ADC sampling and calibration, relay-based pump control and a threshold policy; used FreeRTOS tasks and logging on an ESP32-S3.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Additional</h2>
+        <ul class="cv-skills">
+          <li>Currently developing C++ and embedded Linux skills, and learning automotive safety concepts (ISO 26262/ASPICE) relevant to camera-based driver monitoring.</li>
+          <li>Interests: edge AI, computer vision, automotive safety, human-centred design and responsible AI.</li>
+          <li>Portfolio and project write-ups: <a href="index.html">issac-cloud.github.io</a>. References available on request.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p style="margin:0">Si Chengyou · <a href="index.html">Portfolio</a> · <a href="https://github.com/Issac-cloud">GitHub</a> · <a href="mailto:859622520@qq.com">Email</a></p>
+    </div>
+  </footer>
+</body>
+</html>
